@@ -1,0 +1,15 @@
+data/
+results/runs/
+*.pt
+*.bin
+*.npy
+*.safetensors
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# file nén có chứa dữ liệu (vigo_kaggle.zip, results_runs.zip)
+*.zip
+# kế hoạch cũ VietJobs, chỉ lưu trên máy
+_luu_tru_vietjobs_bias/

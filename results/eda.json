@@ -1,0 +1,345 @@
+{
+ "label_freq": {
+  "amusement": 3569,
+  "sadness": 3484,
+  "annoyance": 3336,
+  "joy": 1986,
+  "anger": 1963,
+  "disappointment": 1930,
+  "disgust": 1511,
+  "love": 1466,
+  "caring": 1343,
+  "optimism": 1310,
+  "disapproval": 1204,
+  "approval": 1151,
+  "embarrassment": 1129,
+  "admiration": 1091,
+  "curiosity": 1052,
+  "neutral": 1031,
+  "excitement": 1013,
+  "gratitude": 969,
+  "fear": 960,
+  "pride": 947,
+  "desire": 944,
+  "nervousness": 933,
+  "grief": 930,
+  "remorse": 890,
+  "realization": 878,
+  "confusion": 849,
+  "surprise": 823,
+  "relief": 753
+ },
+ "top_pairs": [
+  [
+   "disappointment",
+   "sadness",
+   1153
+  ],
+  [
+   "anger",
+   "annoyance",
+   860
+  ],
+  [
+   "grief",
+   "sadness",
+   772
+  ],
+  [
+   "amusement",
+   "joy",
+   686
+  ],
+  [
+   "annoyance",
+   "disapproval",
+   595
+  ],
+  [
+   "joy",
+   "love",
+   487
+  ],
+  [
+   "anger",
+   "disgust",
+   470
+  ],
+  [
+   "embarrassment",
+   "sadness",
+   451
+  ],
+  [
+   "excitement",
+   "joy",
+   439
+  ],
+  [
+   "annoyance",
+   "disappointment",
+   416
+  ],
+  [
+   "amusement",
+   "annoyance",
+   416
+  ],
+  [
+   "fear",
+   "nervousness",
+   412
+  ],
+  [
+   "annoyance",
+   "disgust",
+   403
+  ],
+  [
+   "remorse",
+   "sadness",
+   400
+  ],
+  [
+   "caring",
+   "optimism",
+   377
+  ]
+ ],
+ "top_conditional": [
+  [
+   "grief",
+   "sadness",
+   0.83
+  ],
+  [
+   "disappointment",
+   "sadness",
+   0.597
+  ],
+  [
+   "disapproval",
+   "annoyance",
+   0.494
+  ],
+  [
+   "remorse",
+   "sadness",
+   0.449
+  ],
+  [
+   "nervousness",
+   "fear",
+   0.442
+  ],
+  [
+   "anger",
+   "annoyance",
+   0.438
+  ],
+  [
+   "excitement",
+   "joy",
+   0.433
+  ],
+  [
+   "fear",
+   "nervousness",
+   0.429
+  ],
+  [
+   "embarrassment",
+   "sadness",
+   0.399
+  ],
+  [
+   "excitement",
+   "amusement",
+   0.369
+  ]
+ ],
+ "n_labels_by_source": {
+  "facebook": 1.98,
+  "other": 1.78,
+  "tiktok": 1.75,
+  "youtube": 1.86
+ },
+ "n_labels_dist": {
+  "1": 6805,
+  "2": 9596,
+  "3": 3663,
+  "4": 540,
+  "5": 60
+ },
+ "words_by_source_median": {
+  "facebook": 11.0,
+  "other": 15.0,
+  "tiktok": 10.0,
+  "youtube": 17.0
+ },
+ "label_share_by_source_pct": {
+  "facebook": {
+   "amusement": 23.1,
+   "excitement": 4.9,
+   "joy": 12.0,
+   "love": 7.1,
+   "desire": 4.0,
+   "optimism": 3.0,
+   "caring": 5.4,
+   "pride": 1.5,
+   "admiration": 5.6,
+   "gratitude": 2.0,
+   "relief": 2.2,
+   "approval": 3.6,
+   "realization": 3.2,
+   "surprise": 5.2,
+   "curiosity": 4.9,
+   "confusion": 3.3,
+   "fear": 5.8,
+   "nervousness": 3.2,
+   "remorse": 0.8,
+   "embarrassment": 0.7,
+   "disappointment": 11.7,
+   "sadness": 16.4,
+   "grief": 5.6,
+   "disgust": 10.4,
+   "anger": 14.1,
+   "annoyance": 23.8,
+   "disapproval": 7.9,
+   "neutral": 6.0
+  },
+  "other": {
+   "amusement": 4.3,
+   "excitement": 7.4,
+   "joy": 5.9,
+   "love": 1.5,
+   "desire": 1.9,
+   "optimism": 30.1,
+   "caring": 14.8,
+   "pride": 0.9,
+   "admiration": 5.5,
+   "gratitude": 6.9,
+   "relief": 9.0,
+   "approval": 21.4,
+   "realization": 17.4,
+   "surprise": 0.7,
+   "curiosity": 2.3,
+   "confusion": 3.2,
+   "fear": 1.2,
+   "nervousness": 1.6,
+   "remorse": 11.4,
+   "embarrassment": 2.8,
+   "disappointment": 2.4,
+   "sadness": 11.7,
+   "grief": 0.4,
+   "disgust": 1.5,
+   "anger": 2.5,
+   "annoyance": 2.8,
+   "disapproval": 4.4,
+   "neutral": 2.1
+  },
+  "tiktok": {
+   "amusement": 6.1,
+   "excitement": 4.0,
+   "joy": 4.2,
+   "love": 8.0,
+   "desire": 5.5,
+   "optimism": 10.7,
+   "caring": 9.3,
+   "pride": 14.6,
+   "admiration": 2.8,
+   "gratitude": 2.2,
+   "relief": 3.2,
+   "approval": 6.5,
+   "realization": 4.1,
+   "surprise": 1.4,
+   "curiosity": 6.0,
+   "confusion": 6.2,
+   "fear": 2.2,
+   "nervousness": 7.0,
+   "remorse": 12.7,
+   "embarrassment": 21.4,
+   "disappointment": 5.7,
+   "sadness": 21.7,
+   "grief": 3.5,
+   "disgust": 0.8,
+   "anger": 0.4,
+   "annoyance": 1.6,
+   "disapproval": 1.3,
+   "neutral": 2.5
+  },
+  "youtube": {
+   "amusement": 8.1,
+   "excitement": 6.0,
+   "joy": 6.9,
+   "love": 6.8,
+   "desire": 7.4,
+   "optimism": 10.3,
+   "caring": 4.5,
+   "pride": 4.3,
+   "admiration": 8.5,
+   "gratitude": 27.9,
+   "relief": 12.5,
+   "approval": 11.0,
+   "realization": 6.5,
+   "surprise": 2.9,
+   "curiosity": 5.6,
+   "confusion": 4.9,
+   "fear": 3.8,
+   "nervousness": 8.9,
+   "remorse": 6.1,
+   "embarrassment": 2.6,
+   "disappointment": 4.6,
+   "sadness": 10.7,
+   "grief": 1.1,
+   "disgust": 3.1,
+   "anger": 1.4,
+   "annoyance": 2.3,
+   "disapproval": 2.3,
+   "neutral": 4.8
+  }
+ },
+ "largest_label_shift_across_sources_pct_points": {
+  "optimism": 27.1,
+  "gratitude": 25.9,
+  "annoyance": 22.2,
+  "embarrassment": 20.7,
+  "amusement": 18.8,
+  "approval": 17.8,
+  "realization": 14.2,
+  "pride": 13.7
+ },
+ "dup_groups": 4,
+ "dup_groups_conflicting_labels": 0,
+ "flags": {
+  "flag_neutral_plus": 306,
+  "flag_tag_only": 27,
+  "has_mention": 774
+ },
+ "neutral_plus_top_partners": [
+  [
+   "amusement",
+   59
+  ],
+  [
+   "annoyance",
+   41
+  ],
+  [
+   "realization",
+   38
+  ],
+  [
+   "disapproval",
+   23
+  ],
+  [
+   "disappointment",
+   23
+  ],
+  [
+   "sadness",
+   19
+  ]
+ ]
+}

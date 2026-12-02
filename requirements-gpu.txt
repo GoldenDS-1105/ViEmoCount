@@ -1,0 +1,8 @@
+# Cài thêm trên máy GPU (Vast.ai / Kaggle). Template PyTorch của Vast đã có sẵn torch.
+transformers>=4.40
+sentencepiece
+protobuf
+pandas
+numpy
+scipy
+scikit-learn
