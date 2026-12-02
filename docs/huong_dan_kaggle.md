@@ -11,10 +11,10 @@ Vào **Settings** của tài khoản Kaggle và **xác minh số điện thoại
 Mở Terminal trong thư mục `Project`:
 
 ```bash
-zip -r vigo_kaggle.zip src scripts data/processed data/splits -x "*__pycache__*"
+zip -r vigo_kaggle.zip src scripts data/processed data/splits data/raw/ViGoEmotions/label_dict.json data/raw/ViGoEmotions/resources -x "*__pycache__*"
 ```
 
-File ra khoảng 1,5 MB.
+File ra khoảng 1,5 MB. Hai file `label_dict.json` và `resources/` dùng cho notebook LLM. Đã tạo dataset bằng file zip cũ thì vào dataset → **New Version** và tải file zip mới lên.
 
 ## 2. Tạo dataset riêng tư trên Kaggle
 
@@ -53,14 +53,22 @@ Chạy thử xong thì bấm **Stop session**, để khỏi tốn giờ GPU tron
 
 ## 5. Chạy thật ở chế độ nền
 
-Ở ô **Cấu hình**, danh sách `RUNS` mặc định chạy 2 thí nghiệm trên chia chuẩn, mỗi cái 3 seed:
+Ở ô **Cấu hình**, chọn `PACK`. Mỗi gói gồm 3 cấu hình × 3 seed. Hai người chạy song song trên 2 tài khoản Kaggle, nên tổng quota là 60 giờ GPU mỗi tuần.
 
-| Version | Bỏ dấu `#` ở dòng | Thí nghiệm |
+| Gói | Ai chạy | Thí nghiệm |
 |---|---|---|
-| 1 (mặc định) | `E0b_visobert_bce`, `E3_visobert_asl` | Tái lập ViSoBERT; Asymmetric Loss |
-| 2 | `E2_platform_fb`, `E2_platform_mix` (thêm `#` vào 2 dòng E0b và E3) | Chuyển nền tảng |
+| `A` | Golden | E0c tái lập ViSoBERT theo công thức bài gốc; E1b đầu đếm nhãn; E1c Asymmetric Loss |
+| `B` | Bạn còn lại | E0b PhoBERT theo công thức bài gốc; E2a train chỉ Facebook; E2b train trộn cùng cỡ |
 
-Chia làm 2 lần chạy vì 4 thí nghiệm × 3 seed có thể vượt giới hạn 12 giờ. Ước tính khoảng 30–60 phút mỗi seed trên T4, chưa đo thật. Lần đầu chạy xong, xem cột `phút` trong bảng tóm tắt để biết thời gian thật.
+`--paper_recipe` dùng đúng thiết lập trong notebook của tác giả:
+- BCE có `pos_weight`;
+- lr 5e-5, 12 epoch, warmup 1 epoch;
+- dropout 0,2, vector pooler;
+- văn bản viết thường và chuẩn hoá teencode.
+
+Ước tính khoảng 40–60 phút mỗi seed trên T4, chưa đo thật. Nếu sợ vượt 12 giờ, đặt `SEEDS = "42 43"`.
+
+Bạn cùng nhóm cần được mời vào dataset `vigo-kaggle` (vào dataset → **Settings → Sharing**) thì mới Add Input được.
 
 Bấm **Save Version → Save & Run All (Commit) → Save**. Notebook sẽ chạy trên máy Kaggle, tắt trình duyệt hay máy tính cũng không sao. Muốn xem tiến độ thì vào notebook → **Versions → Logs**.
 
@@ -71,6 +79,24 @@ Bấm **Save Version → Save & Run All (Commit) → Save**. Notebook sẽ chạ
 3. Giải nén vào `Project/results/` để có `results/runs/E0b_visobert_bce/...`.
 
 Gửi lại thư mục đó, hoặc chỉ các file `summary_seeds.json`, để làm bảng so với TF-IDF và cập nhật slide.
+
+Gộp kết quả của cả 2 gói vào cùng `results/runs/`, rồi chạy:
+
+```bash
+python scripts/summarize_runs.py
+```
+
+Lệnh này ra `results/comparison.md`: một bảng so mọi lần chạy (macro-F1, số nhãn đoán, F1 theo nền tảng), kèm kiểm định bootstrap so với E0c.
+
+## 7. LLM (E3, bạn B phụ trách)
+
+Notebook `notebooks/kaggle_llm.ipynb` chạy Qwen2.5-7B-Instruct, zero-shot và few-shot với 28 ví dụ (mỗi nhãn 1 câu). Prompt dùng đúng định nghĩa 28 nhãn trong hướng dẫn gán nhãn của tác giả. Cài đặt Kaggle giống bước 3 (GPU T4 x2, Internet, Add Input `vigo-kaggle`).
+
+1. Chạy đến hết ô **"Thử prompt trên 100 câu"**, đọc 15 câu trả lời mẫu. Phần lớn phải có dạng `["joy", "love"]`.
+2. Ổn thì **Save & Run All**.
+3. Tải `results_llm.zip`, giải nén vào `Project/results/`, rồi chạy `python scripts/summarize_runs.py`. Kết quả LLM hiện thành dòng "LLM sinh nhãn".
+
+Ước tính khoảng 1–2 giờ cho cả hai chế độ trên toàn bộ test, chưa đo thật. Nếu báo hết bộ nhớ GPU, đặt `LOAD_4BIT = True` hoặc `BATCH = 4`.
 
 ## Sự cố hay gặp
 

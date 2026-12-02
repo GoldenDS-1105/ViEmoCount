@@ -34,7 +34,7 @@ Mỗi đóng góp nhắm vào một chỗ bài gốc chưa làm:
 | [plans/DECISIONS.md](plans/DECISIONS.md) | Các quyết định của nhóm |
 | [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb) | EDA chạy sẵn, có biểu đồ và nhận xét |
 | [reports/bao_cao_so_bo.md](reports/bao_cao_so_bo.md) | Kết quả sơ bộ TF-IDF và khó khăn |
-| [docs/huong_dan_kaggle.md](docs/huong_dan_kaggle.md) | Chạy ViSoBERT trên Kaggle bằng `notebooks/kaggle_visobert.ipynb` |
+| [docs/huong_dan_kaggle.md](docs/huong_dan_kaggle.md) | Chạy ViSoBERT, PhoBERT (`notebooks/kaggle_visobert.ipynb`) và LLM (`notebooks/kaggle_llm.ipynb`) trên Kaggle |
 | [docs/huong_dan_vast.md](docs/huong_dan_vast.md) | Chạy ViSoBERT trên Vast.ai, từng lệnh |
 
 ## Cài đặt và chạy lại
@@ -48,7 +48,7 @@ Mỗi đóng góp nhắm vào một chỗ bài gốc chưa làm:
    python scripts/run_tfidf.py      # baseline TF-IDF + Logistic Regression (khoảng 5 phút)
    python scripts/plot_results.py   # hình kết quả -> reports/figures
    ```
-3. Train transformer (ViSoBERT) trên GPU: xem `docs/huong_dan_kaggle.md`.
+3. Train transformer (ViSoBERT, PhoBERT) trên GPU: xem `docs/huong_dan_kaggle.md`. Có kết quả trong `results/runs/` thì chạy `python scripts/summarize_runs.py` để ra bảng so sánh `results/comparison.md`.
 
 ## Ghi chú
 

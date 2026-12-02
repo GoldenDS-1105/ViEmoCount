@@ -1,7 +1,9 @@
 # Cài thêm trên máy GPU (Vast.ai / Kaggle). Template PyTorch của Vast đã có sẵn torch.
 transformers>=4.40
 sentencepiece
+pyvi            # tách từ cho PhoBERT
 protobuf
+accelerate      # nạp LLM lên nhiều GPU
 pandas
 numpy
 scipy
